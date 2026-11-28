@@ -33,9 +33,9 @@ GitHub Projects is the team Kanban board. Work moves from **To do** to **In prog
 | 17 | Slides, rehearsal, and presentation recording | Dec 2–4 | Dec 5 | All | Tony, Mostafa, and Jacob |
 | 18 | Playback check, final repository review, and submission | Dec 6 | Dec 6 | Tony submits | Mostafa and Jacob |
 
-## Current execution status (2026-11-26)
+## Current execution status (2026-11-28)
 
-This status records evidence committed on `main` at `13070fa`, plus clearly identified work under review, without changing the approved schedule or ownership above. Completed component work is distinguished from remaining integration and scientific review. Review-branch changes and open PRs are not treated as merged deliverables.
+This snapshot describes `main` through commit `fcf26ea`. PR #57 is merged; its coordination-agent run, decision logs, and fixed-rule-versus-cascade comparison are committed. They describe simulated software behavior on reused, unsynchronized saved outputs, not detection performance or measured sensor fusion. The documented 84-test run was on the PR #57 head; rerun and record the suite at the final submission commit. Pending team reviews and deliverables are not treated as complete.
 
 | Project area | Repository status | Remaining action |
 | --- | --- | --- |
@@ -46,10 +46,10 @@ This status records evidence committed on `main` at `13070fa`, plus clearly iden
 | Thermal/vision feasibility | The 2,631-row Dataset 2 baseline handoff, full pipeline, four held-out experiments, EDA, and source-specific error panels are committed through PR #58. | Confirm Dataset 1 access/reuse terms, review experiment controls and figures, then approve which results may enter the final report. |
 | Acoustic evidence and robustness | Optimized CNN-Tuned comparison, controlled-noise/padding/fill-source checks, figures, and 57,015 held-out outputs are committed. The documented clean-validation operating threshold is 0.344. | Record reviewer feedback and retain the full-length-window headline, padding caveat, and unavailable source/site labels in the report. |
 | Local replay | Main includes 25 explicitly simulated four-sensor saved-output scenario records, including one repeated evidence combination. All four handoffs are committed. The separate placeholder runner has five development cases. | Retain the RF cue semantics. Every case remains simulated and requires human review; scenario count is not a performance metric. |
-| Coordination-agent comparison | Coordination rules, interface, and tests are committed in PR #56. The fixed-rule-versus-cascade replay comparison remains open in PR #57. | Rebase PR #57, verify its compatibility with the current replay, and run the comparison. Keep the radar 0.60 floor labeled as a development placeholder unless validation evidence supports it. |
-| Report preparation | A final-report outline, claims/evidence matrix, radar methodology/results source, presentation outline, and cross-model integrity review are committed. | Integrate the full draft, resolve the listed evidence approvals, and review the report and slides; no complete final report or slide source is recorded yet. |
+| Coordination-agent comparison | PR #56 and PR #57 are merged. The interface, replay run, decision logs, tests, and fixed-rule-versus-cascade comparison are committed. Three of 25 simulated records show early stopping hiding a later conflict; the cascade averages 2.36 sensors versus 4. These reused records are not independent trials or performance metrics. | Carry the comparison and conflict-masking limitation into the report and slides. Keep the radar 0.60 floor labeled as a development placeholder. |
+| Report and presentation preparation | The report outline, claims/evidence matrix, radar methodology/results source, presentation outline, and cross-model review are committed. A 13-slide PPTX draft with presenter assignments and notes exists outside the repository; it is not on `main`. No complete report source is recorded on `main`. | Integrate and review the full report; align the deck with final evidence and share a team-accessible copy. Recording and playback check remain. |
 
-Week 6 is **November 23–29**. Results/figures and reproducibility work are due November 26, with review November 27; the integrated full draft is due November 28, with review November 29. Record any outstanding integrity/ethics reviews scheduled for November 19 and methodology/replay reviews scheduled for November 22. Week 7 remains November 30–December 6 for final review, presentation, and submission.
+Week 6 is **November 23–29**. Results/figures and the agent comparison are committed. The integrated full report draft is scheduled for November 28, with team review November 29; no complete report source is recorded on `main` in this snapshot. The 84-test run was reported on the PR #57 head, and the full suite still needs to be rerun and recorded at the final submission commit. Any outstanding reviews from earlier weeks remain tracked in Issues #23–26. Week 7 remains November 30–December 6 for final review, presentation, and submission.
 
 ## Weekly status snapshot
 
@@ -63,11 +63,11 @@ Status meaning: ✅ Complete requires committed and documented evidence; 🟡 In
 | RF v4 versus v5 | 🟡 In review | Comparison, validation-selection/calibration evidence, duplicate sensitivity, and 2,400 held-out outputs are committed. | Review integration semantics and final claims; Machine remains a cue requiring corroboration and operator review. |
 | Acoustic | 🟡 In review | Baselines, optimized comparison, robustness checks, metrics, figures, and 57,015 held-out outputs are committed. | Record review and carry the padding/source-site limitations into the report. |
 | Simulated replay | ✅ Complete | Twenty-five four-sensor saved-output cases and five separate placeholder cases are committed; all four output handoffs are available. | Preserve simulated labels, mandatory human review, and the distinction from a performance evaluation. |
-| Coordination agent | 🟡 In progress | Interface and tests are committed; PR #57 contains the pending run and fixed-rule comparison. | Rebase PR #57, complete the comparison, and resolve or disclose placeholder thresholds. |
+| Coordination agent | ✅ Complete in repository | Interface, replay run, decision logs, tests, and fixed-rule comparison are committed. Three simulated cases expose early-stop conflict masking; the comparison is not a performance evaluation. | Preserve the finding and limitations in the report and presentation; retain the radar 0.60 floor as a development placeholder. |
 | Literature and methods | 🟡 In progress | Report outline, claims matrix, radar methods/results, and modality documentation exist. | Complete the literature/methods sections and record review; issue closure alone does not demonstrate signoff. |
 | Leakage and integrity review | 🟡 In progress | Modality split checks and RF duplicate sensitivity are committed. | Complete and record cross-model review of split integrity, preprocessing, metrics, and unresolved limits. |
-| Full report | 🟡 In progress | Outline, claims matrix, and radar methods/results provide draft sources. | Integrate the full draft by November 28 and review November 29. |
-| Slides and recording | ⬜ Not started in repository | No slide or recording source is recorded. | Prepare the reviewed presentation during Week 7. |
+| Full report | 🟡 In progress | Outline, claims matrix, and radar methods/results provide source material; no complete report source is recorded on `main`. | Integrate the draft by November 28 and review November 29. |
+| Slides and recording | 🟡 In progress | A 13-slide PPTX draft with presenter notes and visuals was prepared outside the repository; no team-accessible copy or recording is recorded on `main`. | Cross-check slides against the final report, share a team-accessible copy, rehearse, record, and playback-check during Week 7. |
 
 This snapshot does not change the approved schedule or ownership. The replay remains explicitly simulated, and it does not establish measured real-world sensor fusion or combined accuracy.
 
@@ -84,4 +84,4 @@ This snapshot does not change the approved schedule or ownership. The replay rem
 
 ## Presentation and submission
 
-The team will complete slides by December 4, record by December 5, verify playback, and submit by December 6. The presentation needs at least eight visualizations and at least two speaking minutes from each teammate. Tony is the designated final-submission lead.
+A 13-slide presentation draft with presenter notes and visuals was prepared on November 28 outside the repository. The team will review and share a team-accessible copy, complete slides by December 4, record by December 5, verify playback, and submit by December 6. The presentation needs at least eight visualizations and at least two speaking minutes from each teammate. Tony is the designated final-submission lead.
