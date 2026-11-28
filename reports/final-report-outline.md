@@ -72,5 +72,6 @@
 
 ## 8. Conclusion and next steps
 - Summarize validated component-model evidence without implying measured sensor fusion.
-- Identify remaining work: complete the agent replay and fixed-rule comparison, perform a cross-model integrity review, and finish report/presentation source checks.
+- Incorporate the completed agent replay and fixed-rule comparison as simulated software-behavior evidence. Explain that early stopping masks a later conflict in three records and uses fewer sensors on average, while making clear that the records reuse evidence and are not performance trials.
+- Complete team review of the cross-model integrity findings, then verify the final report, slides, captions, and spoken script against the committed artifacts and limitations.
 - Describe only approved future work, such as evaluation on suitably paired observations.

@@ -4,7 +4,7 @@ University of San Diego — M.S. in Applied Artificial Intelligence
 
 **Team:** Ramon (Tony) Diehl-Verdugo, Mostafa Zamaniturk, and Jacob Tassos.
 
-**Status (2026-11-26):** Radar, thermal, acoustic, and RF evaluation evidence and held-out output handoffs are committed on `main`. Radar figures and error analysis, four thermal experiments, acoustic robustness checks, and RF validation selection, calibration, and duplicate sensitivity records are available for team review. The committed saved-output replay contains 25 explicitly simulated four-sensor records; it is not a measurement of synchronized sensor fusion or combined accuracy. The coordination-agent interface and tests are also committed, together with the agent run over the 25 simulated records and the fixed-rule-versus-cascade comparison ([`docs/agent-replay.md`](docs/agent-replay.md)); every alert is simulated and requires human review. The remaining work is final scientific review and report/presentation assembly.
+**Status (2026-11-28):** The latest reviewed `main` snapshot is `fcf26ea`. Radar, thermal, acoustic, and RF evidence and held-out handoffs are committed, along with the 25-record simulated replay and PR #57's coordination-agent run and fixed-rule-versus-cascade comparison. The comparison shows three simulated cases where early stopping hides an unread sensor conflict; it is software-behavior evidence, not detection or fusion performance. Every alert requires human review. Remaining work is Dataset 1 access/reuse confirmation, final scientific and report review, a test-suite run recorded at the final submission commit, and review/recording/submission of a 13-slide presentation draft prepared outside this repository.
 
 ## Completed Radar Audit
 
@@ -77,7 +77,7 @@ Remaining data and evidence review:
 - Confirm unresolved provenance, limitations, and permitted uses, especially thermal Dataset 1.
 - Review split integrity, including RF exact duplicates and unavailable recording/session identifiers, without claiming the checks prove independent recordings.
 - Carry radar, thermal, acoustic, and RF error analysis and limitations into the report.
-- Complete thermal provenance/access review and report integration, and extend the local replay without implying paired real-world sensor data.
+- Complete thermal Dataset 1 provenance/access review, approve which thermal claims may enter the report, and integrate the approved results. The saved-output replay and agent comparison are implemented; preserve their simulated, non-performance scope.
 
 Synchronized radar-camera data has not yet been secured. Models using separate real-world datasets will be evaluated separately. Simulated verification scenarios will be identified explicitly.
 
@@ -129,10 +129,11 @@ This repository contains the executed audit, split manifest, baseline and CNN co
 
 ## Next Milestones
 
-1. Complete cross-model integrity and reproducibility review, retaining RF duplicate/test-exposure limitations and each modality's generalization limits.
-2. Confirm thermal Dataset 1 access/reuse terms and approve final thermal report claims.
-3. Complete results/figures and reproducibility work by November 26, with review November 27. Integrate the existing [report outline](reports/final-report-outline.md), [radar methods/results](reports/radar-methodology-results.md), and [claims matrix](reports/claims-evidence-matrix.md) into the full draft by November 28, with review November 29.
-4. Finish report/source review and presentation deliverables during Week 7, November 30–December 6, following the project management plan. Record outstanding team signoffs rather than treating a merged artifact as final scientific approval.
+1. Confirm thermal Dataset 1 access/reuse terms and approve the thermal claims eligible for the final report.
+2. Integrate the report outline, radar methods/results, claims matrix, and reviewed modality evidence into the full draft. Complete citation, APA 7, page-limit, and cross-model claim checks. The draft is scheduled for November 28, with team review on November 29.
+3. After report integration, run the full repository suite at the final submission commit and record the command, Python environment, commit, pass count, and date. Verify setup instructions, dependencies, source paths, and saved artifacts against the report.
+4. Review the prepared 13-slide presentation against the final report and current repository evidence; share a team-accessible copy and confirm the required visualizations and speaking time for each presenter.
+5. Rehearse, record, playback-check, complete peer evaluations, and submit the final materials by December 6.
 
 Record actual team contributions in [the contribution log](docs/contributions.csv).
 
