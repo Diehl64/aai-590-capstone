@@ -12,7 +12,7 @@ This review records the claim controls for the final report and presentation. It
 | Acoustic evaluation | Reviewed with limitation | Separate the clean operating point from controlled-noise evidence. DADS has no source/site identifier, so do not claim unseen-site performance. |
 | RF evaluation | Reviewed with limitation | Preserve the selected validation threshold/calibration, the 249 Benign-to-Machine test calls, earlier exploratory test exposure, exact-duplicate sensitivity, and unknown recording/session overlap. `Machine` is a drone-like cue, not a confirmed drone. |
 | Saved-output replay | Reviewed | The 25 records pair independent held-out outputs only as scenarios. State that some combinations repeat and that scenario count is not a performance measure. |
-| Coordination-agent interface | Reviewed | Preserve the simulated-only schema, mandatory human review, no fused probability, and the radar 0.60 development placeholder. The fixed-rule comparison remains pending in PR #57. |
+| Coordination agent and comparison | Evidence committed; final report treatment pending | Preserve the simulated-only schema, mandatory human review, no fused probability, and the radar 0.60 development placeholder. The fixed-rule and cascade statuses differ in 3 of 25 simulated records; each difference occurs when early stopping hides a later conflict. The cascade averages 2.36 sensors used versus 4 for the fixed rule. These records reuse evidence and are not independent trials or performance metrics. |
 
 ## Required claim controls
 
@@ -24,7 +24,7 @@ This review records the claim controls for the final report and presentation. It
 
 ## Pre-submission checks
 
-1. Rebase and review PR #57, run it against the committed 25-scenario replay, and retain any early-stop conflict findings in the final narrative.
+1. Carry the merged PR #57 comparison into the final narrative as simulated software behavior. Report the three early-stop conflict cases and 2.36-versus-4 average sensor use only as design-behavior observations, not performance results.
 2. Complete team review of the thermal Dataset 1 access/reuse record and select only approved thermal claims.
 3. Verify that the final report, slides, captions, and spoken script use the same component metrics, threshold meanings, and limitations as the cited repository artifacts.
 4. Run the full repository test suite at the final `main` commit and record the command, commit, Python environment, pass count, and date.
