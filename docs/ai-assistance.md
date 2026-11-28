@@ -39,3 +39,8 @@ ChatGPT refactored the thermal error-panel utility so it can use each evaluation
 At Tony's request, Codex prepared a focused local integration from main `5fc4dca` and the existing RF replay PR #55. It retained optional two-/three-sensor operation, required an explicit RF input and manifest, added dataset-ID alias checks and RF source-ID integrity tests, regenerated the simulated replay artifacts, and updated stale status documentation. The existing three-sensor records and all four committed handoff CSVs were preserved. Models were not trained or refit; no raw datasets, weights, or training notebooks were added.
 
 Codex ran the repository's 37 tests and the two-, three-, and four-sensor saved-output modes in the cloud workspace. It also checked the supplied 0.6 acoustic CSV as an explicit alternative, without selecting it as the final operating point. All scenarios retain simulated labels and human review. Tony authorized committing and publishing the focused review branch; teammate review is still required before merge. This record does not claim completed team scientific review or changes to the coordination-agent policy.
+
+
+### 2026-11-28 — Capstone status refresh
+
+Codex reviewed the repository at `main` commit `fcf26ea` and updated the README, project-management status, cross-model integrity review, final-report outline, and claims/evidence matrix to reflect the merged PR #57 agent run and the remaining integration work. The status update also records that a 13-slide presentation draft with speaker notes was prepared outside the repository. No model, metric, threshold, or experiment result was changed, and no tests were run for these documentation-only edits. Teammate review remains pending.
