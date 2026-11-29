@@ -1,0 +1,33 @@
+{
+  "note": "Re-run of CNN-Tuned trial 1 so the loss curve can be plotted. This is a re-run for the curve. The reported checkpoint is unchanged.",
+  "seed": 42,
+  "trial_number": 1,
+  "gpu": "Tesla T4",
+  "settings": {
+    "learning_rate": 0.0008706020878304,
+    "batch_size": 32,
+    "dropout": 0.0917022549267169,
+    "weight_decay": 1.6480446427978994e-05,
+    "mix_probability": 0.5623782158161189,
+    "snr_low": 2.0807257779604544,
+    "snr_high": 10.205844942958024
+  },
+  "max_epochs": 8,
+  "logged_every_epoch": true,
+  "class_weighted_cross_entropy": true,
+  "cosine_schedule": true,
+  "masking": true,
+  "noise_folds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_features_read": false,
+  "reported_checkpoint": "models/spectrogram_cnn_v2_run_c.pt",
+  "original_best_epoch": 5,
+  "original_val_objective": 1.9720522961927125,
+  "rerun_best_epoch": 5,
+  "rerun_best_val_objective": 1.9692357185316176,
+  "selection_reproduced": true
+}
