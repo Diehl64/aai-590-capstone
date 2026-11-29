@@ -65,6 +65,10 @@ The three saved models were not retrained on that check. Their clean scores are 
 
 **Fill source.** The tails of originally short windows were filled with training no-drone audio in every split. To check whether CNN-Tuned relies on that audio, section 15.2 rebuilt only the validation and test short windows with two fills that contain no training audio: no-drone windows from the same split (never the same file), and synthetic pink noise. It then rescored run C without retraining and recomputed the 1% threshold on validation for each fill. The thresholds were 0.3437 (original), 0.3442 (same-split) and 0.3437 (pink noise). Full-length results did not change (recall 0.977, false-alarm rate 0.012). Originally short recall stayed 1.000 under every fill, and their false-alarm rate fell from 0.170 to 0.149, so the training-audio fill did not inflate the results. Only 2 of 57,015 test labels change with the same-split fill, none of them full-length, so the handoff CSV is kept. Originally short windows remain easy for a different reason, the partial-window cue described above, so full-length recall stays the headline. Results: [`results/acoustic/fill_source_check.csv`](../results/acoustic/fill_source_check.csv) and [`fill_source_check.json`](../results/acoustic/fill_source_check.json).
 
+## Baseline training curve
+
+The section 8 CNN's per-epoch history is [`results/acoustic/cnn_baseline_training_history.csv`](../results/acoustic/cnn_baseline_training_history.csv): 20 epochs of train loss, validation loss, validation accuracy, validation ROC-AUC, and validation drone F1. `kept` marks an epoch that improved the validation ROC-AUC checkpoint. The Drive copy of this history is not in the repo, so these rows were taken from the printed section 8 output in [`notebooks/acoustic_drone_detection.ipynb`](../notebooks/acoustic_drone_detection.ipynb).
+
 ## Source and site
 
 DADS has no source or site label, so these acoustic scores do not measure generalization to a new site. That limit is required for the acoustic handoff in [`docs/model-output-handoff.md`](model-output-handoff.md).
