@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import Any, Callable, Iterable, Mapping, Sequence
+from typing import Any, Callable, Iterable, Mapping, Optional, Sequence
 
 try:  # imported as src.agent_interface (tests) or run from src/ (scripts)
     from .synthetic_replay import EvidenceStatus, SensorEvidence, SensorType
@@ -297,7 +297,7 @@ def decide_status(observations: Iterable[AgentObservation], expected: Iterable[S
 
 StatusRule = Callable[
     [Iterable[AgentObservation], Iterable[SensorType], float, Mapping[SensorType, float]],
-    tuple[AlertStatus, Hypothesis | None, tuple[str, ...]],
+    tuple[AlertStatus, Optional[Hypothesis], tuple[str, ...]],
 ]
 
 
