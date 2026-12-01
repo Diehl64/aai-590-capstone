@@ -23,6 +23,8 @@ It reads [`results/real-output-replay/real-output-replay.json`](../results/real-
 
 The two log CSVs join on `event_id`. A rerun reproduces every file except the `created_at` timestamps.
 
+The walkthrough of this run is [`notebooks/agent_coordination_walkthrough.ipynb`](../notebooks/agent_coordination_walkthrough.ipynb).
+
 ## Settings
 
 - Rule version `decide_status-v1`; the status rules are in [`agent-coordination.md`](agent-coordination.md).

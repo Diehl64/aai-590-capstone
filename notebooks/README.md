@@ -1,6 +1,6 @@
 # Notebook timeline
 
-The radar, thermal, RF, and acoustic work are separate tracks. **Notebook 01 is the standalone radar audit. Notebooks 02–07 are the thermal-IR workflow.** Within the thermal track, run 02 before 03; notebooks 04–06 are focused experiments, and 07 is the final comparison after the baseline and balanced-joint experiment are complete. The RF and acoustic notebooks are self-contained and do not depend on the radar or thermal notebooks.
+The radar, thermal, RF, and acoustic work are separate tracks. **Notebook 01 is the standalone radar audit. Notebooks 02–07 are the thermal-IR workflow.** Within the thermal track, run 02 before 03; notebooks 04–06 are focused experiments, and 07 is the final comparison after the baseline and balanced-joint experiment are complete. The RF and acoustic notebooks are self-contained and do not depend on the radar or thermal notebooks. The coordination-agent notebook is self-contained as well: it reads the committed replay and does not train a model.
 
 | Order | Track | Notebook | Role in the workflow |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ The radar, thermal, RF, and acoustic work are separate tracks. **Notebook 01 is 
 | 07 | Thermal-IR | `07_thermal_model_comparison.ipynb` | Read-only final comparison of the Dataset 2 baseline and balanced-joint model. Run after 02 and 06. |
 | — | RF | `rf_machine_detection.ipynb` | Train and evaluate the RF CNN v5 Machine screen; choose it on validation and export the held-out CSV. |
 | — | Acoustic | `acoustic_drone_detection.ipynb` | Train and evaluate the acoustic baselines and CNN-Tuned; export the held-out CSV. |
+| — | Agent | [`agent_coordination_walkthrough.ipynb`](agent_coordination_walkthrough.ipynb) | Walk through the coordination agent on the 25-record replay; reads committed outputs, no training. |
 
 Notebooks 04–06 share validated thermal inputs but answer different modeling questions; they are not a single sequential dependency chain.
 The EDA notebook reads `data/thermal-ir/manifests/dataset2_videos.csv` and `annotation_issues.csv`, plus the local Dataset 2 annotation files. It writes a derived box-summary CSV to `data/thermal-ir/interim/eda/` and report-ready figures to `results/thermal-ir/eda/dataset2/`; it does not alter raw source files.
@@ -34,3 +35,11 @@ Environment: Google Colab with an A100. The acoustic packages in `requirements-t
 Inputs: Hugging Face `Z121mm/drone-audio-detection-samples`, with the file-level split in `data/acoustic-file-splits.csv`. ESC-50 (`ashraq/esc50`) folds 1–4 are mixed into training audio, and fold 5 is used only for the held-out noise test.
 
 Outputs: `data/model-outputs/acoustic-cnn-tuned-test-outputs.csv` and `results/acoustic/`. The model checkpoints and features stay out of git. The write-up is `docs/acoustic-model-evidence.md`.
+
+## [`agent_coordination_walkthrough.ipynb`](agent_coordination_walkthrough.ipynb)
+
+Environment: CPU. Python standard library and matplotlib. No GPU and no training.
+
+Inputs: `results/real-output-replay/real-output-replay.json`, the four handoff CSVs named in that file, and the committed logs in `results/agent-replay/`.
+
+Outputs: none committed. A rerun writes to a temporary folder and compares those files with `results/agent-replay/`. The write-up is [`docs/agent-replay.md`](../docs/agent-replay.md).
