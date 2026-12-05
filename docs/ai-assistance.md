@@ -44,3 +44,7 @@ Codex ran the repository's 37 tests and the two-, three-, and four-sensor saved-
 ### 2026-11-28 — Capstone status refresh
 
 Codex reviewed the repository at `main` commit `fcf26ea` and updated the README, project-management status, cross-model integrity review, final-report outline, and claims/evidence matrix to reflect the merged PR #57 agent run and the remaining integration work. It also refreshed the status descriptions on Issues #14, #18, and #24 and recorded that a 13-slide presentation draft with speaker notes was prepared outside the repository. No model, metric, threshold, or experiment result was changed, and no tests were run for these documentation-only edits. Teammate review remains pending.
+
+### 2026-12-05 — Assignment 7.2 repository inventory
+
+Codex checked the public repository at `main` commit `925041f` and added file-level descriptions for the ten notebooks, eighteen reusable Python source files, and eight Python test files to the root README. The status note now identifies the repository snapshot and dates the older project-status summary. Existing notebook PDF exports and Python files were organized into assignment-upload archives outside the repository. No source code, model outputs, metrics, thresholds, or notebook contents were changed. The attached PDFs were checked for file presence, page count, and extractable text; no tests were run. Team review of the README descriptions and submission contents is pending.

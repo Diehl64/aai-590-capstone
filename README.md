@@ -4,7 +4,9 @@ University of San Diego — M.S. in Applied Artificial Intelligence
 
 **Team:** Ramon (Tony) Diehl-Verdugo, Mostafa Zamaniturk, and Jacob Tassos.
 
-**Status (2026-11-28):** The latest reviewed `main` snapshot is `fcf26ea`. Radar, thermal, acoustic, and RF evidence and held-out handoffs are committed, along with the 25-record simulated replay and PR #57's coordination-agent run and fixed-rule-versus-cascade comparison. The comparison shows three simulated cases where early stopping hides an unread sensor conflict; it is software-behavior evidence, not detection or fusion performance. Every alert requires human review. Remaining work is Dataset 1 access/reuse confirmation, final scientific and report review, a test-suite run recorded at the final submission commit, and review/recording/submission of a 13-slide presentation draft prepared outside this repository.
+**Repository snapshot checked (2026-12-05):** Public `main` is at `925041f` (`Add thermal dataset 2 error examples figure`, 2026-12-01). The project-status summary below was last reviewed on 2026-11-28; check the [project management plan](docs/project-management-plan.md) for the current state of open work before making final submission claims. The repository contains radar, thermal, acoustic, and RF evidence and held-out handoffs, the 25-record simulated replay, and the coordination-agent run and fixed-rule-versus-cascade comparison. The comparison is software-behavior evidence on simulated records, not detection or fusion performance. Every alert requires human review.
+
+The 2026-11-28 status identified Dataset 1 access/reuse confirmation, final scientific and report review, a test-suite run recorded at the final submission commit, and review/recording/submission of the 13-slide presentation draft as open work. Verify each item against the project management plan and team review before treating it as complete.
 
 ## Completed Radar Audit
 
@@ -100,6 +102,57 @@ Live sensor control, Lattice integration, interception, cloud deployment, and re
 | `CONTRIBUTING.md` | Team development and review workflow |
 | `SETUP.md` | Setup and onboarding guidance |
 | `.gitignore` | Git exclusions for local and generated files |
+
+### Notebook Inventory
+
+| File | Purpose |
+|---|---|
+| [`notebooks/01_radar_data_audit.ipynb`](notebooks/01_radar_data_audit.ipynb) | Audits the radar dataset, labels, measurements, and published split overlap. |
+| [`notebooks/02_thermal_data_preparation_and_baseline.ipynb`](notebooks/02_thermal_data_preparation_and_baseline.ipynb) | Validates thermal sources, prepares derived data and recording-disjoint splits, and evaluates the Dataset 2 baseline. |
+| [`notebooks/03_thermal_dataset_exploration.ipynb`](notebooks/03_thermal_dataset_exploration.ipynb) | Examines thermal source coverage, annotations, bounding boxes, target locations, and temporal dependence. |
+| [`notebooks/04_thermal_dataset1_training_and_evaluation.ipynb`](notebooks/04_thermal_dataset1_training_and_evaluation.ipynb) | Trains and evaluates a thermal model using Dataset 1. |
+| [`notebooks/05_thermal_transfer_learning.ipynb`](notebooks/05_thermal_transfer_learning.ipynb) | Fine-tunes the Dataset 2 thermal baseline on Dataset 1 and evaluates the sources separately. |
+| [`notebooks/06_thermal_balanced_joint_training.ipynb`](notebooks/06_thermal_balanced_joint_training.ipynb) | Trains a source-balanced thermal model on Dataset 1 and Dataset 2 and evaluates each source separately. |
+| [`notebooks/07_thermal_model_comparison.ipynb`](notebooks/07_thermal_model_comparison.ipynb) | Compares the thermal Dataset 2 baseline with balanced joint training. |
+| [`notebooks/acoustic_drone_detection.ipynb`](notebooks/acoustic_drone_detection.ipynb) | Trains and evaluates acoustic drone-detection models and exports held-out predictions. |
+| [`notebooks/agent_coordination_walkthrough.ipynb`](notebooks/agent_coordination_walkthrough.ipynb) | Demonstrates the coordination agent using saved outputs in the simulated replay. |
+| [`notebooks/rf_machine_detection.ipynb`](notebooks/rf_machine_detection.ipynb) | Trains and evaluates the RF v5 Machine-screen classifier and exports held-out predictions. |
+
+### Python Source Inventory
+
+| File | Purpose |
+|---|---|
+| [`src/agent_interface.py`](src/agent_interface.py) | Defines the coordination-agent observation, alert, label-mapping, and status interfaces. |
+| [`src/agent_log.py`](src/agent_log.py) | Writes observation and alert decision logs. |
+| [`src/export_radar_test_outputs.py`](src/export_radar_test_outputs.py) | Exports saved RadarCNN held-out predictions for replay without retraining. |
+| [`src/generate_thermal_error_panels.py`](src/generate_thermal_error_panels.py) | Generates visual panels from saved thermal held-out decisions. |
+| [`src/model_output_handoff.py`](src/model_output_handoff.py) | Writes model predictions using the shared handoff CSV schema. |
+| [`src/plot_radar_results.py`](src/plot_radar_results.py) | Creates report figures from saved radar test metrics. |
+| [`src/plot_replay_scenarios.py`](src/plot_replay_scenarios.py) | Plots the states of simulated replay scenarios. |
+| [`src/radar_baseline.py`](src/radar_baseline.py) | Implements radar label mapping, grouped splits, and the baseline evaluation. |
+| [`src/radar_neural_network.py`](src/radar_neural_network.py) | Trains and evaluates the measurement-disjoint radar CNN. |
+| [`src/replay_workflow.py`](src/replay_workflow.py) | Defines the local radar verification and human-review workflow contract. |
+| [`src/rf_duplicate_sensitivity.py`](src/rf_duplicate_sensitivity.py) | Rescores committed RF test predictions after excluding cross-split duplicate images. |
+| [`src/run_agent_comparison.py`](src/run_agent_comparison.py) | Compares fixed-rule and cascade agent behavior on simulated replay records. |
+| [`src/run_agent_replay.py`](src/run_agent_replay.py) | Runs the coordination agent and writes alert and comparison outputs. |
+| [`src/run_real_output_replay.py`](src/run_real_output_replay.py) | Builds simulated replay scenarios from saved individual-model outputs. |
+| [`src/run_replay_scenarios.py`](src/run_replay_scenarios.py) | Runs deterministic radar review scenarios for agreement, conflict, timeout, and unavailable verification. |
+| [`src/run_synthetic_scenarios.py`](src/run_synthetic_scenarios.py) | Writes placeholder-only scenarios for developing the local replay contract. |
+| [`src/synthetic_replay.py`](src/synthetic_replay.py) | Defines shared RF, radar, thermal, and acoustic evidence records for simulated replay. |
+| [`src/validate_model_outputs.py`](src/validate_model_outputs.py) | Checks held-out model-output files against the required schema and dataset registry. |
+
+### Test Inventory
+
+| File | Purpose |
+|---|---|
+| [`tests/test_agent_interface.py`](tests/test_agent_interface.py) | Checks agent labels, evidence handling, requests, and human-review alerts. |
+| [`tests/test_agent_replay.py`](tests/test_agent_replay.py) | Checks agent replay, decision logs, and fixed-rule/cascade comparison outputs. |
+| [`tests/test_model_output_handoff.py`](tests/test_model_output_handoff.py) | Checks validation of model-output handoff files. |
+| [`tests/test_model_output_writer.py`](tests/test_model_output_writer.py) | Checks the shared handoff writer and its output. |
+| [`tests/test_radar_workflow.py`](tests/test_radar_workflow.py) | Checks radar label mapping, grouped splitting, metrics, and review behavior. |
+| [`tests/test_real_output_replay.py`](tests/test_real_output_replay.py) | Checks replay construction from saved model outputs. |
+| [`tests/test_rf_duplicate_sensitivity.py`](tests/test_rf_duplicate_sensitivity.py) | Checks RF duplicate-sensitivity scoring. |
+| [`tests/test_synthetic_replay.py`](tests/test_synthetic_replay.py) | Checks simulated evidence scenarios and required human review. |
 
 ## Evaluation
 
